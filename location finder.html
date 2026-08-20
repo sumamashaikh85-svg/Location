@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📍 Location Tracker</title>
+    <style>
+        body { font-family: Arial; background: #0a0a1a; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; text-align: center; max-width: 400px; }
+        .card h1 { color: #fff; font-size: 1.8rem; }
+        .card p { margin: 10px 0; color: #94a9d4; font-size: 1rem; }
+        .card .highlight { color: #6c5ce7; font-weight: bold; }
+        .loading { color: #ffd93d; }
+        .error { color: #ff6b6b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>📍 Your Location</h1>
+        <div id="location" class="loading">Loading...</div>
+    </div>
+    <script>
+        fetch("http://ip-api.com/json/")
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === "success") {
+                    document.getElementById('location').innerHTML = `
+                        <p>📍 City: <span class="highlight">${data.city}</span></p>
+                        <p>🌍 Country: <span class="highlight">${data.country}</span></p>
+                        <p>🗺️ Region: <span class="highlight">${data.regionName}</span></p>
+                        <p>📡 ISP: <span class="highlight">${data.isp}</span></p>
+                        <p>🌐 IP: <span class="highlight">${data.query}</span></p>
+                        <p>🗺️ Coordinates: <span class="highlight">${data.lat}, ${data.lon}</span></p>
+                    `;
+                } else {
+                    document.getElementById('location').innerHTML = `<p class="error">❌ ${data.message}</p>`;
+                }
+            })
+            .catch(err => {
+                document.getElementById('location').innerHTML = `<p class="error">❌ Error: ${err.message}</p>`;
+            });
+    </script>
+</body>
+</html>
